@@ -6,7 +6,7 @@ This is our Software Process Improvement (SPI) course project. The main goal is 
 
 **Next deadline: Baseline Report, Thursday 31 December.**
 
-**Log your work here: [Baseline Log](https://docs.google.com/spreadsheets/d/1EiPGz81Grs_c89jZveuHS0NRSAnZVdgDWcP_XAHFbO8/edit?usp=sharing)**. Fill in the tab with your name. The steps are in [Baseline Log](#baseline-log) below.
+**Log your work here: [Baseline Log](https://docs.google.com/spreadsheets/d/1EiPGz81Grs_c89jZveuHS0NRSAnZVdgDWcP_XAHFbO8/edit?usp=sharing)**. Fill in the tab with your name. For step-by-step help, read [How to fill in the Baseline Log](docs/how-to-fill-baseline-log.md).
 
 ## The most important rule this week
 
@@ -108,6 +108,8 @@ To go back to your own branch: `git checkout yourname`
 ## Baseline Log
 
 All numbers go in one online sheet: **[Lost and Found - Baseline Log](https://docs.google.com/spreadsheets/d/1EiPGz81Grs_c89jZveuHS0NRSAnZVdgDWcP_XAHFbO8/edit?usp=sharing)**
+
+Read the guide first: **[How to fill in the Baseline Log](docs/how-to-fill-baseline-log.md)**. It explains every cell, day by day.
 
 - The **Sample** tab shows a finished example. Its numbers are invented, so do not copy them.
 - Fill in the yellow cells in **your own** tab only. The grey cells calculate by themselves.
