@@ -6,6 +6,8 @@ This is our Software Process Improvement (SPI) course project. The main goal is 
 
 **Next deadline: Baseline Report, Thursday 31 December.**
 
+**Log your work here: [Baseline Log](https://docs.google.com/spreadsheets/d/1EiPGz81Grs_c89jZveuHS0NRSAnZVdgDWcP_XAHFbO8/edit?usp=sharing)**. Fill in the tab with your name. The steps are in [Baseline Log](#baseline-log) below.
+
 ## The most important rule this week
 
 Work the way you **normally** do. We are measuring our real starting point, so:
