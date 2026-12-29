@@ -20,12 +20,12 @@ Work the way you **normally** do. We are measuring our real starting point, so:
 
 | Member | Branch | Write requirements for | Small coding task | Partner |
 | --- | --- | --- | --- | --- |
-| Suraphel | `suraphel` | Register, log in, log out, profile | Register form | Amen |
-| Amen | `amen` | "My reports" and "My claims" | "My reports" list | Suraphel |
-| Mahlet | `mahlet` | Search by category, place and date | Search by category | Gelila |
-| Gelila | `gelila` | Submit a claim with proof; approve or reject it | Submit-claim form | Mahlet |
-| Matan | `matan` | Post, edit and close a found-item report | Post-found-item form | Nebeyu |
-| Nebeyu | `nebeyu` | Post, edit and close a lost-item report | Post-lost-item form | Matan |
+| Suraphel | `suraphel` | Register, log in, log out, profile | Register form | Nebeyu |
+| Amen | `amen` | "My reports" and "My claims" | "My reports" list | Gelila |
+| Mahlet | `mahlet` | Search by category, place and date | Search by category | Matan |
+| Gelila | `gelila` | Submit a claim with proof; approve or reject it | Submit-claim form | Amen |
+| Matan | `matan` | Post, edit and close a found-item report | Post-found-item form | Mahlet |
+| Nebeyu | `nebeyu` | Post, edit and close a lost-item report | Post-lost-item form | Suraphel |
 
 Write requirements for everything in your column, but code **only** your small task this week.
 
