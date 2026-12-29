@@ -1,6 +1,4 @@
 import { useState } from "react";
-
-
 const currentUserId = 1;
 const item = {
   id: 10,
@@ -9,12 +7,10 @@ const item = {
   status: "open",
   userId: 2,
 };
-
 export default function Claims() {
   const [proof, setProof] = useState("");
   const [error, setError] = useState("");
   const [claim, setClaim] = useState(null);
-
   function handleSubmit(event) {
     event.preventDefault();
     if (!proof.trim()) {
@@ -30,9 +26,7 @@ export default function Claims() {
       status: "pending",
     });
   }
-
   const canClaim = item.status === "open" && item.userId !== currentUserId;
-
   return (
     <div>
       <h2>Claim: {item.title}</h2>
