@@ -1,8 +1,60 @@
+import { useState } from "react";
+
+
+const currentUserId = 1;
+const item = {
+  id: 10,
+  type: "found",
+  title: "Black backpack",
+  status: "open",
+  userId: 2,
+};
+
 export default function Claims() {
+  const [proof, setProof] = useState("");
+  const [error, setError] = useState("");
+  const [claim, setClaim] = useState(null);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (!proof.trim()) {
+      setError("Please write your proof.");
+      return;
+    }
+    setError("");
+    setClaim({
+      id: 1,
+      itemId: item.id,
+      userId: currentUserId,
+      proof: proof.trim(),
+      status: "pending",
+    });
+  }
+
+  const canClaim = item.status === "open" && item.userId !== currentUserId;
+
   return (
-    <>
-      <h1>Claims</h1>
-      <p>Coming soon</p>
-    </>
+    <div>
+      <h2>Claim: {item.title}</h2>
+      {claim ? (
+        <p>Your claim was sent. Status: {claim.status}</p>
+      ) : canClaim ? (
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="proof">Proof that this item is yours</label>
+          <br />
+          <textarea
+            id="proof"
+            rows="4"
+            value={proof}
+            onChange={(e) => setProof(e.target.value)}
+          />
+          <br />
+          {error && <p style={{ color: "red" }}>{error}</p>}
+          <button type="submit">Send claim</button>
+        </form>
+      ) : (
+        <p>You cannot claim this item.</p>
+      )}
+    </div>
   );
 }
