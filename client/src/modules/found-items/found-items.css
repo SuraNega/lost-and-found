@@ -1,0 +1,79 @@
+.found-items {
+  max-width: 44rem;
+}
+
+.found-items__form {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.found-items__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.found-items__field label {
+  font-weight: 600;
+}
+
+.found-items__field input,
+.found-items__field select,
+.found-items__field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #8a8a8a;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #111;
+  font: inherit;
+}
+
+.found-items__field input[aria-invalid='true'],
+.found-items__field select[aria-invalid='true'],
+.found-items__field textarea[aria-invalid='true'] {
+  border-color: #b00020;
+}
+
+.found-items__field textarea {
+  resize: vertical;
+}
+
+.found-items__error {
+  margin: 0;
+  color: #b00020;
+  font-size: 0.9rem;
+}
+
+.found-items__hint,
+.found-items__note {
+  margin: 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.found-items__form button {
+  justify-self: start;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.found-items__confirmation {
+  max-width: 36rem;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #2e7d32;
+  border-radius: 0.25rem;
+  background: #f1f8f1;
+}
+
+.found-items__confirmation h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.found-items__confirmation p {
+  margin-bottom: 0;
+}
