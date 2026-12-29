@@ -1,6 +1,6 @@
 # My Reports and My Claims Requirements
 
-**Author:** Amen Segni  
+**Author:** Amen Sanyii  
 **Branch:** `amen`  
 **Date:** 29 December 2026
 
