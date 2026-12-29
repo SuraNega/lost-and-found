@@ -1,0 +1,124 @@
+# Found Items Module Requirements
+
+**Author:** Matan Workneh  
+**Branch:** `matan`  
+**Module:** Found Items  
+**Date:** 29 December 2026
+
+## 1. Purpose
+
+The Found Items module lets users report items they have found on campus, edit their own reports, and close their own reports after returning the item. These are the approved requirements for the module.
+
+## 2. Scope
+
+### Overall module responsibility
+
+The module covers:
+
+1. Posting a found-item report.
+2. Editing an existing found-item report.
+3. Closing a found-item report after the item is returned.
+
+### Baseline coding scope
+
+This baseline coding task implements **only the Post Found Item form** in React, using sample data. Editing and closing are documented in this file but are not implemented during the baseline.
+
+## 3. Shared Data Fields
+
+Found-item reports must use exactly the shared field names from the project `README.md`. Alternative names such as `name` or `dateFound` must not be introduced.
+
+| Field | Meaning for a found-item report |
+| --- | --- |
+| `id` | Unique identifier for the report |
+| `type` | Always `found` |
+| `title` | Title of the item; required |
+| `category` | Category of the item; required and chosen from the approved list |
+| `description` | Description of the item; required |
+| `location` | Location where the item was found; required |
+| `date` | Actual date the item was found; required, with today and past dates allowed and future dates rejected |
+| `status` | `open` when posted and `closed` after the item is returned and the report is closed |
+| `userId` | ID of the authenticated reporter who owns the report |
+
+### Private identifying detail
+
+The private identifying detail field is optional. It must not appear in public listings or search results. Access to this field must be restricted to authorized users involved in ownership verification, and it must not be exposed through public API responses. The field is not part of the shared item fields, so its field name and storage approach remain unresolved team decisions.
+
+## 4. Categories
+
+The approved category values are:
+
+- ID card
+- Phone
+- Book
+- Keys
+- Bag
+- Clothing
+- Wallet
+- Other
+
+The form must offer only these category values.
+
+## 5. Functional Requirements
+
+### Posting a found-item report
+
+1. **Submit a report:** Users can submit found-item reports.
+2. **Required fields:** Item title, category, description, found location, and date found are required. A submission with any required field missing must be rejected, no report may be created, and the form must show clear validation feedback.
+3. **Category values:** The report category must be chosen from the approved category list in Section 4.
+4. **Date found validation:** The `date` field means the actual date the item was found. Today and past dates are allowed. A future date must be rejected with clear validation feedback, and no report may be created.
+5. **Automatic fields:** On a valid submission, the system automatically assigns `type = "found"` and `status = "open"`.
+6. **Reporter association:** The report is associated with the authenticated reporter through `userId`.
+7. **Private identifying detail:** The reporter may provide an optional private identifying detail. Leaving it empty must not block a valid submission. The private detail must not be exposed in public listings or search results or through public API responses, and access to it must be restricted to authorized users involved in ownership verification.
+8. **Submission confirmation:** After a successful submission, the page displays a successful submission confirmation.
+
+### Editing a found-item report
+
+9. **Edit own report:** Reporters can edit their own reports.
+10. **Protect other users' reports:** Users cannot edit other people's reports, and another user's report must remain unchanged.
+
+### Closing a found-item report
+
+11. **Close own report:** Reporters can close their own reports after returning the item.
+12. **Closed status:** Closing a report changes its `status` to `closed`.
+13. **Protect other users' reports:** Users cannot close other people's reports, and another user's report must not be changed to `closed`.
+
+## 6. Baseline Coding Scope
+
+For the baseline coding task:
+
+- Implement only the **Post Found Item form** described by requirements 1–8.
+- Build the form in `client/src/modules/found-items/` using React, Vite, and sample data.
+- Capture item title, category, description, found location, date found, and the optional private identifying detail.
+- Provide the approved category choices.
+- Reject missing required fields and future dates with clear feedback.
+- On a valid submission, create a sample report using the shared field names, with `type = "found"`, `status = "open"`, and a sample authenticated reporter's ID as `userId`.
+- Display a successful submission confirmation.
+- Keep the private identifying detail out of any public report display.
+- Do not implement editing or closing controls, pages, or actions during the baseline.
+- Do not implement authentication, a backend, or a database for the baseline. A sample reporter ID stands in for the authenticated user.
+- Do not change shared field names, other modules, or the shared application routes.
+
+## 7. Unresolved Team Alignment Decisions
+
+The following decisions are not defined by the approved requirements or the current repository. They must be agreed with the team before becoming project-wide rules.
+
+- **Private detail field name and storage:** The optional private identifying detail has no shared field name. The team must agree on its field name or storage approach and how the backend will prevent it from appearing in public listings and search results.
+- **Date usage and format:** Found Items defines `date` as the actual date the item was found. The Search requirements currently describe `date` as the date the report was posted and use `DD-MM-YYYY`. The team must align the meaning and display/input format of `date` with the Search module before integration.
+- **`id` generation:** No rule exists for generating report IDs. Sample IDs may be used for the baseline; the team must agree on the real convention when persistence is added.
+- **Authentication and ownership enforcement:** The Users module and login are not implemented yet. The baseline uses a sample reporter ID. The team must agree how authentication supplies `userId` and how edit and close permissions are enforced outside the UI.
+- **Additional status values:** Only `open` and `closed` are approved for the Found Items module. Any other status, such as the `claimed` example in the Search requirements, must be agreed by the team before it is used.
+- **Edit and close details:** The requirements define who may edit or close a report and the resulting `closed` status, but do not define which fields may be edited, whether closing needs confirmation, or what happens after closing. These details must be agreed before those features are implemented.
+
+## 8. Baseline Acceptance Checks
+
+The Post Found Item form is ready for the baseline when:
+
+- It is reachable from the existing Found Items navigation link.
+- The category field offers exactly the eight approved categories.
+- Submitting with any required field empty is rejected with clear feedback, and no report is created.
+- A future date found is rejected with clear feedback, and no report is created.
+- Today and past dates are accepted.
+- Leaving the optional private identifying detail empty does not block submission.
+- A valid submission creates a sample report with `type = "found"`, `status = "open"`, and the sample reporter's `userId`, then shows a successful submission confirmation.
+- Any displayed sample report does not expose the private identifying detail.
+- No edit or close controls are implemented in the baseline.
