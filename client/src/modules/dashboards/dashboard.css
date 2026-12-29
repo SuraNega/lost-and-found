@@ -1,0 +1,24 @@
+@import "@ui-sdk/core/layer.css";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(spi);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(spi);
+@import 'geist/css/sans.css';
+
+[data-color-scheme='system']:has(> .dashboard) { color-scheme: light dark; }
+[data-color-scheme='light']:has(> .dashboard) { color-scheme: light; }
+[data-color-scheme='dark']:has(> .dashboard) { color-scheme: dark; }
+
+.dashboard {
+  --dash-bg: light-dark(#fff, #000);
+  --dash-surface: light-dark(#fafafa, #0a0a0a);
+  --dash-border: light-dark(#e6e6e6, #333);
+  --dash-muted: light-dark(#666, #a1a1a1);
+  color: light-dark(#171717, #ededed);
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+.report-status { background: light-dark(#f2f2f2, #222); color: var(--dash-muted); }
+.report-status[data-status='open'] {
+  background: light-dark(#e7f8ee, #0f2e1d);
+  color: light-dark(#096c3d, #87d9a5);
+}
