@@ -1,0 +1,25 @@
+.register {
+  max-width: 20rem;
+}
+
+.register label {
+  display: block;
+  margin-top: 1rem;
+}
+
+.register input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+}
+
+.register .error {
+  margin: 0.25rem 0 0;
+  color: #b00020;
+}
+
+.register button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
