@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState, useRef } from 'react';
 import './lost-items.css';
 
 const CATEGORIES = [
@@ -100,7 +100,6 @@ export default function LostItems() {
   const [formValues, setFormValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [submittedReport, setSubmittedReport] = useState(null);
-  const nextReportNumberRef = useRef(1);
   const today = getTodayDate();
   const ninetyDaysAgo = getNinetyDaysAgo();
 
@@ -120,6 +119,46 @@ export default function LostItems() {
     setSubmittedReport(null);
   }
 
+  function handleBlur(event) {
+    const { name, value } = event.target;
+    const fieldErrors = {};
+
+    // Validate the field that just lost focus
+    if (name === 'title') {
+      if (!value.trim()) {
+        fieldErrors.title = 'Title is required.';
+      } else if (value.trim().length > 100) {
+        fieldErrors.title = 'Title must be 100 characters or less.';
+      }
+    } else if (name === 'category') {
+      if (!value) {
+        fieldErrors.category = 'Please select a category.';
+      }
+    } else if (name === 'description') {
+      if (!value.trim()) {
+        fieldErrors.description = 'Description is required.';
+      } else if (value.trim().length < 10) {
+        fieldErrors.description = 'Description must be at least 10 characters.';
+      }
+    } else if (name === 'location') {
+      if (!value.trim()) {
+        fieldErrors.location = 'Location is required.';
+      }
+    } else if (name === 'date') {
+      if (!value) {
+        fieldErrors.date = 'Date is required.';
+      } else if (!isValidDate(value)) {
+        fieldErrors.date = 'Please enter a valid date.';
+      } else if (value > getTodayDate()) {
+        fieldErrors.date = 'Date cannot be in the future.';
+      } else if (value < getNinetyDaysAgo()) {
+        fieldErrors.date = 'Date cannot be more than 90 days in the past.';
+      }
+    }
+
+    setErrors((current) => ({ ...current, ...fieldErrors }));
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -131,8 +170,7 @@ export default function LostItems() {
       return;
     }
 
-    const reportId = `LR-${String(nextReportNumberRef.current).padStart(4, '0')}`;
-    nextReportNumberRef.current += 1;
+    const reportId = `LR-${crypto.randomUUID()}`;
 
     const report = {
       id: reportId,
@@ -158,6 +196,12 @@ export default function LostItems() {
   }
 
   const descriptionLength = formValues.description.length;
+  const successMessageRef = useRef(null);
+
+  // Scroll to success message when it appears
+  if (submittedReport && successMessageRef.current) {
+    successMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 
   return (
     <section className="lost-items">
@@ -166,6 +210,7 @@ export default function LostItems() {
 
       {submittedReport && (
         <div
+          ref={successMessageRef}
           className="lost-items__confirmation"
           role="status"
           aria-live="polite"
@@ -195,6 +240,7 @@ export default function LostItems() {
             placeholder="e.g., Black Leather Wallet"
             value={formValues.title}
             onChange={handleChange}
+            onBlur={handleBlur}
             aria-invalid={Boolean(errors.title)}
             aria-describedby={errors.title ? 'lost-title-error' : undefined}
             maxLength="100"
@@ -216,6 +262,7 @@ export default function LostItems() {
             name="category"
             value={formValues.category}
             onChange={handleChange}
+            onBlur={handleBlur}
             aria-invalid={Boolean(errors.category)}
             aria-describedby={errors.category ? 'lost-category-error' : undefined}
             required
@@ -245,6 +292,7 @@ export default function LostItems() {
             placeholder="Describe the item in detail to help others identify it..."
             value={formValues.description}
             onChange={handleChange}
+            onBlur={handleBlur}
             aria-invalid={Boolean(errors.description)}
             aria-describedby={
               errors.description 
@@ -275,6 +323,7 @@ export default function LostItems() {
             placeholder="e.g., Library 2nd floor, near the computers"
             value={formValues.location}
             onChange={handleChange}
+            onBlur={handleBlur}
             aria-invalid={Boolean(errors.location)}
             aria-describedby={errors.location ? 'lost-location-error' : undefined}
             required
@@ -298,6 +347,7 @@ export default function LostItems() {
             max={today}
             value={formValues.date}
             onChange={handleChange}
+            onBlur={handleBlur}
             aria-invalid={Boolean(errors.date)}
             aria-describedby={errors.date ? 'lost-date-error' : 'lost-date-hint'}
             required
