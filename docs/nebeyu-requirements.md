@@ -26,24 +26,14 @@
 **Success Criteria:**
 - Form displays all required fields clearly
 - Validation messages show for invalid inputs
-- On successful submission, user sees confirmation message
-- After submission, form redirects to "My Reports" page or shows success message
+- On successful submission, user sees confirmation message on the same page
 - Submitted item has status set to "open" by default
 - System records userId of the person who submitted the report
 
 ### FR2: View My Lost Item Reports
-**Description:** Users must be able to see a list of all lost item reports they have submitted.
+**Description:** This feature is handled by the Dashboards module (see Amen's "My Reports" page). Lost Items module only creates reports; viewing the list is out of scope for this module.
 
-**Display Information:**
-- Item title
-- Category
-- Date lost
-- Status (open, found, closed)
-- Date posted
-
-**Sorting/Filtering:**
-- Default: newest first
-- Filter by status
+**Note:** The Dashboards module will display lost item reports submitted by the user.
 
 ### FR3: Edit a Lost Item Report
 **Description:** Users must be able to edit their own lost item reports.
@@ -85,21 +75,21 @@
 - Edit and Close buttons are disabled for closed reports
 
 ### FR5: Form Usability
-**Description:** The post-lost-item form must be user-friendly and accessible.
+**Description:** The post-lost-item form must be accessible and easy to use.
 
 **Requirements:**
-- Clear labels for all fields
-- Placeholder text to guide users
-- Error messages appear next to the relevant field
-- Submit button is clearly visible
-- Cancel/Reset button to clear the form
-- Form works on mobile and desktop screens
+- Each field has a visible label describing what to enter
+- Placeholder text provides examples (e.g., "e.g., Black Leather Wallet")
+- Error messages appear directly below the relevant field
+- Submit button is positioned at the bottom of the form
+- Cancel/Reset button to clear the form is placed next to the submit button
+- Form layout adapts to screen width (responsive design)
 
 ## Non-Functional Requirements
 
 ### NFR1: Performance
-- Form submission completes within 2 seconds under normal conditions
-- Form loads within 1 second
+- Form submission completes within 2 seconds on a standard broadband connection
+- Form loads within 1 second on a standard broadband connection
 
 ### NFR2: Validation Feedback
 - Validation errors display immediately after user leaves a field (on blur)
@@ -183,11 +173,16 @@
   category: "Wallet",
   description: "Black leather wallet with student ID inside",
   location: "Library 2nd floor",
-  date: "2026-12-27",
-  status: "open", // "open" | "found" | "closed"
+  date: "2026-12-27", // Date the item was lost
+  datePosted: "2026-12-28", // Date the report was created (set by system)
+  status: "open", // "open" | "closed" (status values from shared specification)
   userId: "user-uuid"
 }
 ```
+
+**Status Field Values:**
+- `"open"` - Report is active and item has not been found (set automatically when report is created)
+- `"closed"` - Report owner has closed the report (set by user action in FR4)
 
 ## UI/UX Notes
 
