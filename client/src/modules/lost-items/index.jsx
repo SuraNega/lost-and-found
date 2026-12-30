@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import './lost-items.css';
 
 const CATEGORIES = [
@@ -170,7 +170,7 @@ export default function LostItems() {
       return;
     }
 
-    const reportId = `LR-${crypto.randomUUID()}`;
+    const reportId = crypto.randomUUID();
 
     const report = {
       id: reportId,
@@ -180,6 +180,7 @@ export default function LostItems() {
       description: formValues.description.trim(),
       location: formValues.location.trim(),
       date: formValues.date,
+      datePosted: getTodayDate(),
       status: 'open',
       userId: SAMPLE_USER_ID,
     };
@@ -189,19 +190,23 @@ export default function LostItems() {
     setErrors({});
   }
 
-  function handleReset() {
+  function handleReset(event) {
+    event.preventDefault();
     setFormValues(EMPTY_FORM);
     setErrors({});
     setSubmittedReport(null);
+    event.target.form.reset();
   }
 
   const descriptionLength = formValues.description.length;
   const successMessageRef = useRef(null);
 
   // Scroll to success message when it appears
-  if (submittedReport && successMessageRef.current) {
-    successMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
+  useEffect(() => {
+    if (submittedReport && successMessageRef.current) {
+      successMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [submittedReport]);
 
   return (
     <section className="lost-items">
@@ -246,11 +251,9 @@ export default function LostItems() {
             maxLength="100"
             required
           />
-          {errors.title && (
-            <p className="lost-items__error" id="lost-title-error" role="alert">
-              {errors.title}
-            </p>
-          )}
+          <p className="lost-items__error-space" id="lost-title-error" role="alert">
+            {errors.title || '\u00A0'}
+          </p>
         </div>
 
         <div className="lost-items__field">
@@ -274,11 +277,9 @@ export default function LostItems() {
               </option>
             ))}
           </select>
-          {errors.category && (
-            <p className="lost-items__error" id="lost-category-error" role="alert">
-              {errors.category}
-            </p>
-          )}
+          <p className="lost-items__error-space" id="lost-category-error" role="alert">
+            {errors.category || '\u00A0'}
+          </p>
         </div>
 
         <div className="lost-items__field">
@@ -305,11 +306,9 @@ export default function LostItems() {
           <p className="lost-items__hint" id="lost-description-hint">
             {descriptionLength}/500 characters (minimum 10 required)
           </p>
-          {errors.description && (
-            <p className="lost-items__error" id="lost-description-error" role="alert">
-              {errors.description}
-            </p>
-          )}
+          <p className="lost-items__error-space" id="lost-description-error" role="alert">
+            {errors.description || '\u00A0'}
+          </p>
         </div>
 
         <div className="lost-items__field">
@@ -328,11 +327,9 @@ export default function LostItems() {
             aria-describedby={errors.location ? 'lost-location-error' : undefined}
             required
           />
-          {errors.location && (
-            <p className="lost-items__error" id="lost-location-error" role="alert">
-              {errors.location}
-            </p>
-          )}
+          <p className="lost-items__error-space" id="lost-location-error" role="alert">
+            {errors.location || '\u00A0'}
+          </p>
         </div>
 
         <div className="lost-items__field">
@@ -355,11 +352,9 @@ export default function LostItems() {
           <p className="lost-items__hint" id="lost-date-hint">
             Date must be within the last 90 days and cannot be in the future.
           </p>
-          {errors.date && (
-            <p className="lost-items__error" id="lost-date-error" role="alert">
-              {errors.date}
-            </p>
-          )}
+          <p className="lost-items__error-space" id="lost-date-error" role="alert">
+            {errors.date || '\u00A0'}
+          </p>
         </div>
 
         <div className="lost-items__actions">
