@@ -88,16 +88,17 @@
 ## Non-Functional Requirements
 
 ### NFR1: Performance
-- Form submission completes within 2 seconds on a standard broadband connection
-- Form loads within 1 second on a standard broadband connection
+- Form submission completes within 2 seconds (measured on a 10 Mbps connection with 50ms latency)
+- Form loads within 1 second (measured on a 10 Mbps connection with 50ms latency)
 
 ### NFR2: Validation Feedback
 - Validation errors display immediately after user leaves a field (on blur)
 - Error messages are specific and helpful (not just "Invalid input")
 
 ### NFR3: Data Consistency
-- Use exact field names from shared specification: `id`, `type`, `title`, `category`, `description`, `location`, `date`, `status`, `userId`
+- Use exact field names from shared specification: `id`, `type`, `title`, `category`, `description`, `location`, `date`, `datePosted`, `status`, `userId`
 - Type field must be set to `"lost"` for all lost items
+- The `datePosted` field is automatically set by the system when the report is created
 
 ### NFR4: Browser Compatibility
 - Works on Chrome, Firefox, Safari (latest versions)
