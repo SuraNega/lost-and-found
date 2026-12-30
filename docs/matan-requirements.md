@@ -36,12 +36,12 @@ Found-item reports must use exactly the shared field names from the project `REA
 | `description` | Description of the item; required |
 | `location` | Location where the item was found; required |
 | `date` | Actual date the item was found; required, with today and past dates allowed and future dates rejected |
-| `status` | `open` when posted and `closed` after the item is returned and the report is closed |
+| `status` | Shared lifecycle: `open` when posted, `claimed` after a claim is approved, and `closed` after the item is returned to its owner |
 | `userId` | ID of the authenticated reporter who owns the report |
 
 ### Private identifying detail
 
-The private identifying detail field is optional. It must not appear in public listings or search results. Access to this field must be restricted to authorized users involved in ownership verification, and it must not be exposed through public API responses. The field is not part of the shared item fields, so its field name and storage approach remain unresolved team decisions.
+The private identifying detail field is optional. It must not appear in public listings or search results and must not be exposed through public API responses. Only the finder who posted the report and authorized administrators can view this field; claimants cannot view it. The field is not part of the shared item fields, so its field name and storage approach remain unresolved team decisions.
 
 ## 4. Categories
 
@@ -68,19 +68,23 @@ The form must offer only these category values.
 4. **Date found validation:** The `date` field means the actual date the item was found. Today and past dates are allowed. A future date must be rejected with clear validation feedback, and no report may be created.
 5. **Automatic fields:** On a valid submission, the system automatically assigns `type = "found"` and `status = "open"`.
 6. **Reporter association:** The report is associated with the authenticated reporter through `userId`.
-7. **Private identifying detail:** The reporter may provide an optional private identifying detail. Leaving it empty must not block a valid submission. The private detail must not be exposed in public listings or search results or through public API responses, and access to it must be restricted to authorized users involved in ownership verification.
+7. **Private identifying detail:** The reporter may provide an optional private identifying detail. Leaving it empty must not block a valid submission. The private detail must not be exposed in public listings or search results or through public API responses. Only the finder who posted the report and authorized administrators can view the private detail; claimants cannot view it.
 8. **Submission confirmation:** After a successful submission, the page displays a successful submission confirmation.
 
 ### Editing a found-item report
 
-9. **Edit own report:** Reporters can edit their own reports.
+9. **Edit own report:** Reporters can edit their own reports unless the report is `closed`. A closed report cannot be edited; the attempt must be rejected with an appropriate message, and the report must remain unchanged with status `closed`. Edited reports must satisfy the same validation rules as newly created reports: required fields cannot be empty, and future dates are not allowed. If validation fails, the edit must be rejected, an appropriate error must be displayed, and the original report must remain unchanged.
 10. **Protect other users' reports:** Users cannot edit other people's reports, and another user's report must remain unchanged.
 
 ### Closing a found-item report
 
-11. **Close own report:** Reporters can close their own reports after returning the item.
+11. **Close own report:** Reporters can close their own reports after returning the item. A closed report cannot be closed again; the attempt must be rejected with an appropriate message, and the report's status must remain `closed`.
 12. **Closed status:** Closing a report changes its `status` to `closed`.
 13. **Protect other users' reports:** Users cannot close other people's reports, and another user's report must not be changed to `closed`.
+
+### Status lifecycle
+
+14. **Status lifecycle:** The module uses the shared team statuses `open`, `claimed`, and `closed`. A newly posted found-item report starts as `open`. After a claim is approved, its status becomes `claimed`. After the item is returned to its owner, its status becomes `closed`.
 
 ## 6. Baseline Coding Scope
 
@@ -106,8 +110,7 @@ The following decisions are not defined by the approved requirements or the curr
 - **Date usage and format:** Found Items defines `date` as the actual date the item was found. The Search requirements currently describe `date` as the date the report was posted and use `DD-MM-YYYY`. The team must align the meaning and display/input format of `date` with the Search module before integration.
 - **`id` generation:** No rule exists for generating report IDs. Sample IDs may be used for the baseline; the team must agree on the real convention when persistence is added.
 - **Authentication and ownership enforcement:** The Users module and login are not implemented yet. The baseline uses a sample reporter ID. The team must agree how authentication supplies `userId` and how edit and close permissions are enforced outside the UI.
-- **Additional status values:** Only `open` and `closed` are approved for the Found Items module. Any other status, such as the `claimed` example in the Search requirements, must be agreed by the team before it is used.
-- **Edit and close details:** The requirements define who may edit or close a report and the resulting `closed` status, but do not define which fields may be edited, whether closing needs confirmation, or what happens after closing. These details must be agreed before those features are implemented.
+- **Edit and close details:** Which fields may be edited, whether closing requires confirmation, and what happens after closing beyond the required `closed` status and restrictions remain unresolved. These implementation decisions must be agreed before the Edit and Close features are implemented.
 
 ## 8. Baseline Acceptance Checks
 
