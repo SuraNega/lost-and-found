@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "./search.css";
 const categories = [
-  "ID",
+  "ID card",
   "Phone",
+  "Book",
   "Keys",
   "Bag",
-  "Cloth",
+  "Clothing",
   "Wallet",
   "Other"
 ];
@@ -36,7 +37,7 @@ const sample_items = [
     id: 3,
     type: "found",
     title: "ID",
-    category: "ID",
+    category: "ID card",
     description: "",
     location: "Main Gate",
     date: "27-12-2026",
@@ -58,7 +59,7 @@ const sample_items = [
     id: 5,
     type: "found",
     title: "Scarf",
-    category: "Cloth",
+    category: "Clothing",
     description: "",
     location: "Room 204",
     date: "25-12-2026",
