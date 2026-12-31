@@ -1,0 +1,175 @@
+.lost-items {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.lost-items h1 {
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+}
+
+.lost-items > p {
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.lost-items h2 {
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.lost-items__confirmation {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.lost-items__confirmation h2 {
+  color: #155724;
+  font-size: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.lost-items__confirmation p {
+  color: #155724;
+  margin: 0.5rem 0;
+}
+
+.lost-items__note {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.lost-items__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.lost-items__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.lost-items__field label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.lost-items__field input[type="text"],
+.lost-items__field input[type="date"],
+.lost-items__field select,
+.lost-items__field textarea {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.lost-items__field input[type="text"]:focus,
+.lost-items__field input[type="date"]:focus,
+.lost-items__field select:focus,
+.lost-items__field textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.lost-items__field input[aria-invalid="true"],
+.lost-items__field select[aria-invalid="true"],
+.lost-items__field textarea[aria-invalid="true"] {
+  border-color: #dc3545;
+}
+
+.lost-items__field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.lost-items__hint {
+  font-size: 0.875rem;
+  color: #666;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.lost-items__error {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.lost-items__error-space {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  min-height: 1.25rem;
+}
+
+.lost-items__actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.lost-items__form button[type="submit"] {
+  background-color: #4a90e2;
+  color: white;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.lost-items__form button[type="submit"]:hover {
+  background-color: #357abd;
+}
+
+.lost-items__form button[type="submit"]:active {
+  background-color: #2a6ba8;
+}
+
+.lost-items__reset {
+  background-color: transparent;
+  color: #666;
+  padding: 0.75rem 2rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lost-items__reset:hover {
+  background-color: #f5f5f5;
+  border-color: #999;
+}
+
+@media (max-width: 600px) {
+  .lost-items {
+    padding: 1rem;
+  }
+
+  .lost-items__actions {
+    flex-direction: column;
+  }
+
+  .lost-items__form button {
+    width: 100%;
+  }
+}
