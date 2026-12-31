@@ -13,3 +13,4 @@
 10. When a claim is approved, other pending claims for that item become rejected.
 11. When a claim is rejected, its status becomes rejected and the item stays open.
 12. Only the finder and the person who sent the claim can see the proof.
+13. If the finder closes an item before deciding, all pending claims for it become rejected.

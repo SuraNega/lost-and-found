@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 const currentUserId = 1;
 const item = {
   id: 10,
@@ -7,10 +8,15 @@ const item = {
   status: "open",
   userId: 2,
 };
+const storageKey = `claim-${item.id}-${currentUserId}`;
+
 export default function Claims() {
   const [proof, setProof] = useState("");
   const [error, setError] = useState("");
-  const [claim, setClaim] = useState(null);
+  const [claim, setClaim] = useState(() =>
+    JSON.parse(localStorage.getItem(storageKey)),
+  );
+
   function handleSubmit(event) {
     event.preventDefault();
     if (!proof.trim()) {
@@ -18,15 +24,22 @@ export default function Claims() {
       return;
     }
     setError("");
-    setClaim({
+    const newClaim = {
       id: 1,
       itemId: item.id,
       userId: currentUserId,
       proof: proof.trim(),
       status: "pending",
-    });
+    };
+    localStorage.setItem(storageKey, JSON.stringify(newClaim));
+    setClaim(newClaim);
   }
-  const canClaim = item.status === "open" && item.userId !== currentUserId;
+
+  const canClaim =
+    item.type === "found" &&
+    item.status === "open" &&
+    item.userId !== currentUserId;
+
   return (
     <div>
       <h2>Claim: {item.title}</h2>
