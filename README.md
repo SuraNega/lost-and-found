@@ -177,8 +177,10 @@ Use exactly these names so our modules fit together later.
 | Data | Fields |
 | --- | --- |
 | User | `id`, `name`, `email`, `role` |
-| Lost or found item | `id`, `type` (`lost` or `found`), `title`, `category`, `description`, `location`, `date`, `status`, `userId` |
+| Lost or found item | `id`, `type` (`lost` or `found`), `title`, `category`, `description`, `location`, `dateFound`, `createdAt`, `status`, `userId` |
 | Claim | `id`, `itemId`, `userId`, `proof`, `status` |
+
+`dateFound` is the actual date the item was lost or found, entered by the reporter depending on the report type. `createdAt` is the date and time the report was submitted, generated automatically by the system as an ISO timestamp.
 
 ## Team roles
 

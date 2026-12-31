@@ -25,7 +25,7 @@ This baseline coding task implements **only the Post Found Item form** in React,
 
 ## 3. Shared Data Fields
 
-Found-item reports must use the agreed field names for the Lost and Found application. Alternative names such as `name` or `date` must not be introduced. The project `README.md` still documents the old `date` field and needs a separate team-level schema update to document `dateFound` and `createdAt`.
+Found-item reports must use the agreed shared field names documented in `README.md`. Alternative names such as `name` or `date` must not be introduced.
 
 | Field | Meaning for a found-item report |
 | --- | --- |
@@ -128,7 +128,6 @@ Sample report structure:
 The following decisions are not defined by the approved requirements or the current repository. They must be agreed with the team before becoming project-wide rules.
 
 - **Private detail field name and storage:** The optional private identifying detail has no shared field name. The team must agree on its field name or storage approach and how the backend will prevent it from appearing in public listings and search results.
-- **Shared schema documentation:** The project `README.md` still documents the old `date` field. The team must update the shared schema to document `dateFound` and `createdAt` consistently before integration.
 - **`id` generation:** No rule exists for generating report IDs. Sample IDs may be used for the baseline; the team must agree on the real convention when persistence is added.
 - **Authentication and ownership enforcement:** The Users module and login are not implemented yet. The baseline uses a sample reporter ID. The team must agree how authentication supplies `userId` and how edit and close permissions are enforced outside the UI.
 - **Edit and close details:** Which fields may be edited, whether closing requires confirmation, and what happens after closing beyond the required `closed` status and restrictions remain unresolved. These implementation decisions must be agreed before the Edit and Close features are implemented.
