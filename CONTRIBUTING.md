@@ -15,5 +15,6 @@ Proposed conventions for team review. Follow the [README](README.md) for the bas
 
 - [Data contract](docs/data-contract.md)
 - [Design system](docs/design-system.md)
+- [Shared UI agent skill](.agents/skills/shared-ui/SKILL.md): reusable implementation and review guidance, including companion skills and a read-only stack audit. Install or load the relevant companion skills before working on UI.
 
 The development manager proposes updates to these conventions. The team agrees on them before integrating the branches.
