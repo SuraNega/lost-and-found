@@ -1,0 +1,65 @@
+@reference '../index.css';
+@layer components {
+  .search-box {
+    @apply spi:flex spi:items-center spi:min-w-0 spi:min-h-[34px];
+    padding: 0 10px;
+    border-radius: 9px;
+    background: var(--button-secondary, var(--surface));
+    color: var(--muted);
+  }
+  .search-box:focus-within {
+    background: color-mix(in srgb, var(--button-secondary, var(--surface)) 90%, black);
+  }
+  .search-box input {
+    @apply spi:min-w-0 spi:w-full spi:bg-transparent spi:border-0 spi:text-app-text;
+    caret-color: var(--text);
+    font: inherit;
+    @apply spi:text-[13px] spi:outline-none;
+  }
+  .search-box input::placeholder {
+    color: var(--muted);
+  }
+  .search-box input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  .search-symbol {
+    flex-shrink: 0;
+    width: 18px;
+    margin-inline-end: 8px;
+    transition:
+      width 140ms,
+      margin 140ms,
+      opacity 120ms,
+      transform 140ms,
+      filter 140ms;
+  }
+  .search-box[data-filled] {
+    padding-inline-end: 0;
+  }
+  .search-box:is(:focus-within, [data-filled]) .search-symbol {
+    width: 0;
+    margin-inline-end: 0;
+    opacity: 0;
+    transform: translateX(-6px) scale(0.7);
+    filter: blur(2px);
+  }
+  @media (max-width: 760px) {
+    .search-box,
+    .search-box input {
+      min-height: 44px;
+    }
+    .search-box input {
+      font-size: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-symbol {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .search-box:focus-within {
+      outline: 1px solid Highlight;
+    }
+  }
+}

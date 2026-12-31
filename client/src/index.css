@@ -1,20 +1,320 @@
+@import '@ui-sdk/core/layer.css';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(spi);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(spi);
+@import 'geist/css/sans.css';
+@theme inline {
+  --color-app-canvas: var(--canvas);
+  --color-app-bg: var(--bg);
+  --color-app-surface: var(--surface);
+  --color-app-text: var(--text);
+  --color-app-muted: var(--muted);
+  --color-app-hover: var(--hover);
+}
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f3f3f3, #151515);
+  --popover: light-dark(#ececec, #303030);
+  --bg: light-dark(#fff, #1a1a1a);
+  --surface: light-dark(#f4f4f4, #232323);
+  --hover: light-dark(#e6e6e6, #303030);
+  --text: light-dark(#171717, #f2f2f2);
+  --muted: light-dark(#626262, #aaa);
+  --focus: light-dark(#7c7c7c, #a0a0a0);
+  --field-inset: light-dark(#e0e0e0, #242424);
+  --green: light-dark(#14633b, #91d6a7);
+  @apply spi:bg-app-canvas spi:text-app-text;
+  font-family: Geist, system-ui, sans-serif;
+}
+:root[data-color-scheme='light'] {
+  color-scheme: light;
+}
+:root[data-color-scheme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem;
-  border-bottom: 1px solid #ccc;
+a {
+  color: inherit;
 }
-
-nav a.active {
-  font-weight: bold;
+button:not(.ui-button) {
+  font: inherit;
 }
-
-main {
-  padding: 1rem;
+.app-shell {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: 7px;
+  padding: 9px;
+  min-height: 100dvh;
+}
+.app-sidebar {
+  @apply spi:flex spi:flex-col spi:min-w-0;
+  padding: 10px 3px 10px 4px;
+}
+.brand-link {
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  letter-spacing: -0.025em;
+  padding: 8px 9px;
+  margin-bottom: 20px;
+}
+.app-nav {
+  @apply spi:flex spi:flex-col spi:flex-1;
+  gap: 2px;
+}
+.mobile-label,
+.app-nav a.mobile-link,
+.menu-panel .theme-toggle {
+  display: none;
+}
+.app-nav a,
+.menu-panel a {
+  @apply spi:flex spi:items-center spi:gap-2;
+  min-height: 36px;
+  padding: 8px 9px;
+  @apply spi:rounded-[8px] spi:no-underline spi:text-app-muted spi:text-[13px] spi:font-medium;
+}
+.app-nav a svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+.app-nav a.active,
+.menu-panel a.active {
+  @apply spi:bg-app-hover spi:text-app-text spi:font-semibold;
+}
+.app-nav a.nested {
+  @apply spi:ms-6 spi:text-[12px];
+  min-height: 34px;
+  padding-block: 7px;
+}
+.app-nav a.nested svg {
+  width: 15px;
+  height: 15px;
+}
+.profile-trigger {
+  @apply spi:w-full spi:justify-start spi:text-left spi:mt-auto;
+  padding: 7px;
+}
+.profile-content {
+  @apply spi:flex spi:items-center spi:gap-2 spi:w-full;
+}
+.avatar {
+  @apply spi:grid spi:place-items-center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  @apply spi:bg-app-hover spi:text-[12px] spi:font-semibold spi:shrink-0;
+}
+.profile-label {
+  display: grid;
+  gap: 2px;
+  @apply spi:flex-1 spi:min-w-0;
+}
+.profile-label strong {
+  @apply spi:text-[12px] spi:font-semibold;
+}
+.profile-label small {
+  font-size: 11px;
+  @apply spi:font-normal spi:text-app-muted;
+}
+.profile-content > svg {
+  color: var(--muted);
+}
+.app-main {
+  @apply spi:min-w-0 spi:bg-app-bg;
+  border-radius: 14px;
+  @apply spi:flex spi:flex-col;
+}
+.workspace-header {
+  @apply spi:flex spi:items-center spi:justify-between spi:gap-3;
+  padding: 18px 30px;
+}
+.workspace-header h1 {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 620;
+  margin: 0;
+}
+.heading-lead {
+  @apply spi:flex spi:items-center spi:gap-2 spi:min-w-0;
+}
+.desktop-actions {
+  @apply spi:flex spi:items-center;
+  gap: 3px;
+}
+.workspace-content {
+  @apply spi:min-w-0 spi:flex-1;
+  padding: 20px clamp(30px, 5vw, 64px) 40px;
+}
+.page-back,
+.page-history {
+  display: none;
+}
+.skip-link {
+  position: absolute;
+  inset: 6px auto auto 8px;
+  transform: translateY(-150%);
+  z-index: 5;
+  padding: 10px;
+  background: var(--bg);
+}
+.skip-link:focus {
+  transform: none;
+}
+:focus-visible:not(.search-box input) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.menu-panel {
+  --button-secondary: var(--field-inset);
+  width: min(240px, calc(100vw - 36px));
+  max-height: min(calc(100dvh - 24px), var(--available-height, 100dvh));
+  @apply spi:overflow-y-auto spi:border-0;
+  border-radius: 14px;
+  background: var(--popover);
+  @apply spi:p-2 spi:text-app-text;
+  box-shadow:
+    0 2px 5px light-dark(#0000000d, #0003),
+    0 10px 24px light-dark(#00000012, #0004);
+  z-index: 50;
+}
+.menu-panel nav {
+  display: grid;
+  gap: 2px;
+}
+.menu-panel a {
+  font-size: 13px;
+  min-height: 42px;
+}
+.menu-panel a svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+.profile-card-title .avatar {
+  background: light-dark(#dcdcdc, #414141);
+}
+.profile-card-title {
+  @apply spi:flex spi:items-center;
+  gap: 10px;
+  margin: 3px 7px 9px;
+  padding: 5px 0;
+  font-weight: 400;
+}
+.menu-panel .theme-toggle {
+  @apply spi:w-full spi:justify-start;
+  padding: 10px;
+  @apply spi:gap-2 spi:text-[13px];
+}
+@media (hover: hover) {
+  .app-nav a:hover,
+  .menu-panel a:hover {
+    @apply spi:bg-app-hover spi:text-app-text;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell {
+    @apply spi:block spi:p-0 spi:min-h-dvh;
+  }
+  .app-sidebar {
+    position: fixed;
+    inset: auto 20px max(18px, env(safe-area-inset-bottom));
+    z-index: 3;
+    padding: 0;
+  }
+  .brand-link,
+  .app-nav a.nested,
+  .desktop-label {
+    display: none;
+  }
+  .app-nav a.mobile-link {
+    display: flex;
+  }
+  .app-nav > a svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mobile-label {
+    display: inline;
+  }
+  .profile-trigger .mobile-label {
+    @apply spi:flex spi:flex-col spi:items-center spi:gap-1;
+  }
+  .menu-panel .theme-toggle {
+    display: flex;
+  }
+  .app-main {
+    @apply spi:min-h-dvh spi:bg-app-canvas;
+    border-radius: 0;
+  }
+  .workspace-header {
+    padding: 12px 20px 14px;
+    min-height: 70px;
+  }
+  .workspace-header h1 {
+    font-size: 21px;
+  }
+  .desktop-actions,
+  .peer-header {
+    display: none;
+  }
+  .workspace-content {
+    @apply spi:flex-1 spi:bg-app-bg;
+    border-radius: 22px 22px 0 0;
+    padding: 24px 20px 106px;
+  }
+  .page-back,
+  .page-history {
+    @apply spi:flex spi:items-center spi:justify-center;
+    gap: 6px;
+    @apply spi:no-underline spi:text-app-muted spi:min-h-11 spi:text-[13px] spi:font-medium;
+  }
+  .page-back {
+    width: 44px;
+    margin-inline-start: -9px;
+    color: var(--text);
+  }
+  .app-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding: 6px;
+    border-radius: 20px;
+    background: var(--canvas);
+    box-shadow:
+      0 2px 6px light-dark(#00000008, #0001),
+      0 7px 18px light-dark(#0000000a, #0002);
+  }
+  .app-nav > a,
+  .app-nav .profile-trigger {
+    @apply spi:flex spi:flex-col spi:items-center spi:justify-center spi:gap-1 spi:min-h-12 spi:no-underline;
+    font-size: 11px;
+    @apply spi:font-medium spi:text-app-muted spi:cursor-pointer spi:border-0 spi:bg-transparent;
+    border-radius: 13px;
+    margin: 0;
+    padding: 0;
+  }
+  .app-nav > a.active,
+  .app-nav[data-history] > a[href='/dashboards'],
+  .profile-trigger[aria-expanded='true'] {
+    color: var(--text);
+    font-weight: 650;
+    background: var(--hover);
+  }
+  .menu-panel a,
+  .menu-panel .theme-toggle {
+    @apply spi:min-h-11 spi:text-[14px];
+  }
+}
+@media (max-width: 350px) {
+  .workspace-content {
+    padding-inline: 16px;
+  }
 }
