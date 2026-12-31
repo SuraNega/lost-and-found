@@ -19,7 +19,7 @@ const EMPTY_FORM = {
   category: '',
   description: '',
   location: '',
-  date: '',
+  dateFound: '',
   privateIdentifyingDetail: '',
 };
 
@@ -68,12 +68,12 @@ function validateForm(values) {
     errors.location = 'Enter where the item was found.';
   }
 
-  if (!values.date) {
-    errors.date = 'Enter the date the item was found.';
-  } else if (!isValidDate(values.date)) {
-    errors.date = 'Enter a valid date.';
-  } else if (values.date > getTodayDate()) {
-    errors.date = 'The date found cannot be in the future.';
+  if (!values.dateFound) {
+    errors.dateFound = 'Enter the date the item was found.';
+  } else if (!isValidDate(values.dateFound)) {
+    errors.dateFound = 'Enter a valid date.';
+  } else if (values.dateFound > getTodayDate()) {
+    errors.dateFound = 'The date found cannot be in the future.';
   }
 
   return errors;
@@ -124,7 +124,8 @@ export default function FoundItems() {
       category: formValues.category,
       description: formValues.description.trim(),
       location: formValues.location.trim(),
-      date: formValues.date,
+      dateFound: formValues.dateFound,
+      createdAt: new Date().toISOString(),
       status: 'open',
       userId: SAMPLE_REPORTER_ID,
     };
@@ -255,22 +256,22 @@ export default function FoundItems() {
 
         <div className="found-items__field">
           <label htmlFor="found-date">
-            Date the item was found <span aria-hidden="true">*</span>
+            Date Found <span aria-hidden="true">*</span>
           </label>
           <input
             id="found-date"
-            name="date"
+            name="dateFound"
             type="date"
             max={today}
-            value={formValues.date}
+            value={formValues.dateFound}
             onChange={handleChange}
-            aria-invalid={Boolean(errors.date)}
-            aria-describedby={errors.date ? 'found-date-error' : undefined}
+            aria-invalid={Boolean(errors.dateFound)}
+            aria-describedby={errors.dateFound ? 'found-date-error' : undefined}
             required
           />
-          {errors.date && (
+          {errors.dateFound && (
             <p className="found-items__error" id="found-date-error" role="alert">
-              {errors.date}
+              {errors.dateFound}
             </p>
           )}
         </div>
